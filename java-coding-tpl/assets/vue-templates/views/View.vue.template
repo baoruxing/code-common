@@ -1,0 +1,167 @@
+<template>
+  <div class="{{PAGE_NAME}}">
+    <el-card>
+      <!-- Search Form -->
+      <el-form :inline="true" :model="searchForm" class="search-form">
+        <el-form-item label="{{SEARCH_LABEL}}">
+          <el-input v-model="searchForm.{{SEARCH_FIELD}}" placeholder="请输入{{SEARCH_LABEL}}"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleSearch">查询</el-button>
+          <el-button @click="handleReset">重置</el-button>
+        </el-form-item>
+      </el-form>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <el-button type="primary" @click="handleAdd">新增</el-button>
+      </div>
+
+      <!-- Table -->
+      <el-table :data="tableData" border style="width: 100%">
+        {{TABLE_COLUMNS}}
+        <el-table-column label="操作" width="200" fixed="right">
+          <template slot-scope="scope">
+            <el-button size="mini" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button size="mini" type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <!-- Pagination -->
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :current-page="page.current"
+        :page-sizes="[10, 20, 50, 100]"
+        :page-size="page.size"
+        layout="total, sizes, prev, pager, next, jumper"
+        :total="page.total">
+      </el-pagination>
+    </el-card>
+
+    <!-- Dialog -->
+    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="600px">
+      <el-form :model="formData" :rules="formRules" ref="dataForm" label-width="120px">
+        {{FORM_ITEMS}}
+      </el-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleSubmit">确定</el-button>
+      </span>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import { {{API_METHOD}} } from '@/service/api/{{MODULE_NAME}}'
+
+export default {
+  name: '{{PAGE_NAME}}',
+  data() {
+    return {
+      searchForm: {
+        {{SEARCH_FIELD}}: ''
+      },
+      tableData: [],
+      page: {
+        current: 1,
+        size: 10,
+        total: 0
+      },
+      dialogVisible: false,
+      dialogTitle: '',
+      formData: {},
+      formRules: {
+        {{FORM_RULES}}
+      }
+    }
+  },
+  created() {
+    this.fetchData()
+  },
+  methods: {
+    async fetchData() {
+      try {
+        const params = {
+          ...this.searchForm,
+          page: this.page.current - 1,
+          size: this.page.size
+        }
+        const res = await {{API_METHOD}}(params)
+        if (res.code === 200) {
+          this.tableData = res.data.list || []
+          this.page.total = res.data.total || 0
+        }
+      } catch (error) {
+        this.$message.error('获取数据失败')
+      }
+    },
+    handleSearch() {
+      this.page.current = 1
+      this.fetchData()
+    },
+    handleReset() {
+      this.searchForm = {
+        {{SEARCH_FIELD}}: ''
+      }
+      this.page.current = 1
+      this.fetchData()
+    },
+    handleAdd() {
+      this.dialogTitle = '新增'
+      this.formData = {}
+      this.dialogVisible = true
+    },
+    handleEdit(row) {
+      this.dialogTitle = '编辑'
+      this.formData = { ...row }
+      this.dialogVisible = true
+    },
+    handleDelete(row) {
+      this.$confirm('确认删除该条记录吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        // Call delete API
+        this.$message.success('删除成功')
+        this.fetchData()
+      })
+    },
+    handleSubmit() {
+      this.$refs.dataForm.validate(valid => {
+        if (valid) {
+          // Call save/update API
+          this.$message.success('保存成功')
+          this.dialogVisible = false
+          this.fetchData()
+        }
+      })
+    },
+    handleSizeChange(val) {
+      this.page.size = val
+      this.fetchData()
+    },
+    handleCurrentChange(val) {
+      this.page.current = val
+      this.fetchData()
+    }
+  }
+}
+</script>
+
+<style lang="less" scoped>
+.{{PAGE_NAME}} {
+  .search-form {
+    margin-bottom: 20px;
+  }
+  .action-bar {
+    margin-bottom: 20px;
+  }
+  .el-pagination {
+    margin-top: 20px;
+    text-align: right;
+  }
+}
+</style>

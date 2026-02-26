@@ -1,0 +1,22 @@
+{
+  "name": "vibe-coding-rules",
+  "owner": {
+    "name": "Vibe Team"
+  },
+  "metadata": {
+    "description": "公司内部Vibe Coding规则和代码生成技能集合",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "vibe-coding-skills",
+      "description": "公司内部Java代码生成和设计文档生成技能集合",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/java-coding-tpl",
+        "./skills/design-doc"
+      ]
+    }
+  ]
+}

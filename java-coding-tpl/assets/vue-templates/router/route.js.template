@@ -1,0 +1,12 @@
+// {{MODULE_NAME}} module routes
+export default [
+  {
+    path: '/{{ROUTE_PATH}}',
+    name: '{{ROUTE_NAME}}',
+    component: () => import('@/views/{{VIEW_PATH}}'),
+    meta: {
+      title: '{{PAGE_TITLE}}',
+      icon: '{{ICON_NAME}}'
+    }
+  }
+]

@@ -1,0 +1,52 @@
+/*
+* Copyright (C) 1997-2020 康成投资（中国）有限公司
+*
+* http://www.rt-mart.com
+*
+* 版权归本公司所有，不得私自使用、拷贝、修改、删除，否则视为侵权
+*/
+package {{PACKAGE}}.service;
+
+import {{PACKAGE}}.mapper.{{MAPPER_CLASS}};
+import {{MODEL_PACKAGE}}.{{ENTITY_CLASS}};
+import com.feiniu.huntaway.log.HLogger;
+import com.feiniu.huntaway.log.HLoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.List;
+
+@Service
+public class {{CLASS_NAME}}Service {
+
+    private static HLogger logger = HLoggerFactory.getLogger({{CLASS_NAME}}Service.class);
+
+    @Autowired
+    private {{MAPPER_CLASS}} {{MAPPER_VAR}};
+
+    public {{ENTITY_CLASS}} getById({{PRIMARY_KEY_TYPE}} id) {
+        return this.{{MAPPER_VAR}}.selectByPrimaryKey(id);
+    }
+
+    public List<{{ENTITY_CLASS}}> getAll() {
+        return this.{{MAPPER_VAR}}.selectAll();
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public int insert({{ENTITY_CLASS}} record) throws SQLException {
+        return {{MAPPER_VAR}}.insert(record);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public int update({{ENTITY_CLASS}} record) throws SQLException {
+        return {{MAPPER_VAR}}.updateByPrimaryKey(record);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public int delete({{PRIMARY_KEY_TYPE}} id) throws SQLException {
+        return {{MAPPER_VAR}}.deleteByPrimaryKey(id);
+    }
+
+}

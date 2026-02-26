@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.feiniu</groupId>
+        <artifactId>{{PROJECT_ARTIFACT_ID}}</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>{{PROJECT_ARTIFACT_ID}}-api</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>{{PROJECT_ARTIFACT_ID}}-api</name>
+    <description>{{PROJECT_ARTIFACT_ID}}-api</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>{{PROJECT_ARTIFACT_ID}}-model</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>{{PROJECT_ARTIFACT_ID}}-apiclient</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu.jdbc</groupId>
+            <artifactId>feiniu-jdbc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>rt-boot-starter-disconf</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>rt-boot-starter-zookeeper</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu.boot</groupId>
+            <artifactId>rt-boot-starter-spring-cloud-provider</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>rt-boot-starter-cache</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>rt-boot-starter-rabbitmq</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.feiniu</groupId>
+            <artifactId>rt-boot-starter-flygear</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>{{PROJECT_ARTIFACT_ID}}-api</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <configuration>
+                    <fork>true</fork>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="{{PACKAGE}}.mapper.{{CLASS_NAME}}Mapper">
+
+    <resultMap id="BaseResultMap" type="{{MODEL_PACKAGE}}.{{ENTITY_CLASS}}">
+        {{RESULT_MAP}}
+    </resultMap>
+
+    <delete id="deleteByPrimaryKey" parameterType="{{PRIMARY_KEY_TYPE}}">
+        delete from {{TABLE_NAME}}
+        where {{PRIMARY_KEY_COLUMN}} = #{${PRIMARY_KEY_NAME},jdbcType={{PRIMARY_KEY_JDBC_TYPE}}}
+    </delete>
+
+    <insert id="insert" parameterType="{{MODEL_PACKAGE}}.{{ENTITY_CLASS}}">
+        <selectKey keyProperty="{{PRIMARY_KEY_NAME}}" order="AFTER" resultType="{{PRIMARY_KEY_TYPE}}">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        insert into {{TABLE_NAME}} ({{INSERT_COLUMNS}})
+        values ({{INSERT_VALUES}})
+    </insert>
+
+    <update id="updateByPrimaryKey" parameterType="{{MODEL_PACKAGE}}.{{ENTITY_CLASS}}">
+        update {{TABLE_NAME}}
+        set {{UPDATE_SET}}
+        where {{PRIMARY_KEY_COLUMN}} = #{${PRIMARY_KEY_NAME},jdbcType={{PRIMARY_KEY_JDBC_TYPE}}}
+    </update>
+
+    <select id="selectByPrimaryKey" parameterType="{{PRIMARY_KEY_TYPE}}" resultMap="BaseResultMap">
+        select {{SELECT_COLUMNS}}
+        from {{TABLE_NAME}}
+        where {{PRIMARY_KEY_COLUMN}} = #{${PRIMARY_KEY_NAME},jdbcType={{PRIMARY_KEY_JDBC_TYPE}}}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select {{SELECT_COLUMNS}}
+        from {{TABLE_NAME}}
+    </select>
+
+</mapper>

@@ -1,0 +1,69 @@
+/*
+* Copyright (C) 1997-2020 康成投资（中国）有限公司
+*
+* http://www.rt-mart.com
+*
+* 版权归本公司所有，不得私自使用、拷贝、修改、删除，否则视为侵权
+*/
+package {{PACKAGE}}.controller;
+
+import {{PACKAGE}}.service.{{SERVICE_CLASS}};
+import {{MODEL_PACKAGE}}.{{ENTITY_CLASS}};
+import com.feiniu.huntaway.log.HLogger;
+import com.feiniu.huntaway.log.HLoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.sql.SQLException;
+import java.util.List;
+
+@RestController
+@RequestMapping("/{{API_PATH}}")
+public class {{CLASS_NAME}}Controller {
+
+    private static HLogger logger = HLoggerFactory.getLogger({{CLASS_NAME}}Controller.class);
+
+    @Autowired
+    private {{SERVICE_CLASS}} {{SERVICE_VAR}};
+
+    @GetMapping("/{id}")
+    public {{ENTITY_CLASS}} getById(@PathVariable "{{PRIMARY_KEY_NAME}}" {{PRIMARY_KEY_TYPE}} id) {
+        return this.{{SERVICE_VAR}}.getById(id);
+    }
+
+    @GetMapping("/list")
+    public List<{{ENTITY_CLASS}}> getAll() {
+        return this.{{SERVICE_VAR}}.getAll();
+    }
+
+    @PostMapping
+    public int create(@RequestBody {{ENTITY_CLASS}} record) {
+        try {
+            return {{SERVICE_VAR}}.insert(record);
+        } catch (SQLException e) {
+            logger.error("创建{{ENTITY_CLASS}}失败", e);
+            return 0;
+        }
+    }
+
+    @PutMapping
+    public int update(@RequestBody {{ENTITY_CLASS}} record) {
+        try {
+            return {{SERVICE_VAR}}.update(record);
+        } catch (SQLException e) {
+            logger.error("更新{{ENTITY_CLASS}}失败", e);
+            return 0;
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public int delete(@PathVariable "{{PRIMARY_KEY_NAME}}" {{PRIMARY_KEY_TYPE}} id) {
+        try {
+            return {{SERVICE_VAR}}.delete(id);
+        } catch (SQLException e) {
+            logger.error("删除{{ENTITY_CLASS}}失败", e);
+            return 0;
+        }
+    }
+
+}
